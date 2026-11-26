@@ -1,6 +1,6 @@
 # Guide to Using Google Sheets for Basic Web Scraping
 
-[![Oxylabs promo code](https://github.com/oxylabs/web-scraping-google-sheets/blob/main/25-Scraping-Google-sheets.png)](https://oxylabs.io/products/scraper-api/serp/google?utm_source=877&utm_medium=affiliate&groupid=877&utm_content=web-scraping-google-sheets-github&transaction_id=102c8d36f7f0d0e5797b8f26152160)
+[![Oxylabs promo code](https://github.com/oxylabs/web-scraping-google-sheets/blob/main/25-Scraping-Google-sheets.png)](https://oxylabs.io/products/scraper-api/serp/google?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://dashboard.oxylabs.io"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
@@ -48,7 +48,7 @@ If you want to extract the first quote from the webpage, the formula will be as 
 
 
 
-If this XPath query seems like something you are not comfortable with, we recommend reading the XPath section on [our blog](https://oxylabs.io/blog/xpath-vs-css) to learn more about writing XPath queries. 
+If this XPath query seems like something you are not comfortable with, we recommend reading the XPath section on [our blog](https://oxylabs.io/blog/xpath-vs-css?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&groupid=877) to learn more about writing XPath queries. 
 
 Alternatively, you can enter the URL in a cell:
 
