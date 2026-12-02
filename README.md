@@ -1,6 +1,6 @@
 # Guide to Using Google Sheets for Basic Web Scraping
 
-[![Oxylabs promo code](https://github.com/oxylabs/web-scraping-google-sheets/blob/main/25-Scraping-Google-sheets.png)](https://oxylabs.io/products/scraper-api/serp/google?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&utm_campaign=banner&groupid=877)
+[![Oxylabs promo code](https://github.com/oxylabs/web-scraping-google-sheets/blob/main/25-Scraping-Google-sheets.png)](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
