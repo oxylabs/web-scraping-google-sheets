@@ -20,6 +20,11 @@
 * [Does the data stay fresh?](#Doesthedatastayfresh)
 * [Common Errors](#common-errors)
 * [Errors related to volatile functions](#Errorsrelatedtovolatilefunctions)
+* [Practical use cases](#practical-use-cases)
+* [Why choose Oxylabs?](#why-choose-oxylabs)
+* [FAQ](#faq)
+* [Learn more](#learn-more)
+* [Contacts](#contacts)
 
 
 Google Sheets can be a very effective tool for web scraping. While most ways of web scraping require you to write code, web scraping with Google Sheets needs no coding and or add on. All you need to do is use a built-in function of Google Sheets.
@@ -27,6 +32,18 @@ Google Sheets can be a very effective tool for web scraping. While most ways of 
 This guide will give an overview you how to scrape website data with Google Sheets. 
 
 If you want to learn more, see our blog post.
+
+## What is web scraping in Google Sheets?
+
+Google Sheets can pull data off a web page without any code, using four built-in functions:
+`IMPORTXML`, `IMPORTHTML`, `IMPORTFEED` and `IMPORTDATA`. You give one of them a URL and a selector,
+and the result lands in your cells and refreshes on its own.
+
+It works well for small, stable, public pages — a table of exchange rates, a feed, a price on a
+simple site. It does not work for pages that build themselves with JavaScript, for sites that block
+requests from Google's servers, or for search engines, because these functions send a plain request
+with no browser, no proxy and no country targeting. This guide covers what you can do with them,
+and the errors you will meet when you reach that limit.
 
 ##  <a name='WhatisIMPORTXML'></a>What is IMPORTXML
 
@@ -231,3 +248,74 @@ It means that you are trying to reference one of the volatile functions, such as
 
 
 Read More Google Scraping Related Repositories: [Google Play Scraper](https://github.com/oxylabs/google-play-scraper), [How To Scrape Google Jobs](https://github.com/oxylabs/how-to-scrape-google-jobs), [Google News Scrpaer](https://github.com/oxylabs/google-news-scraper), [How to Scrape Google Scholar](https://github.com/oxylabs/how-to-scrape-google-scholar), [How to Scrape Google Flights with Python](https://github.com/oxylabs/how-to-scrape-google-flights), [How To Scrape Google Images](https://github.com/oxylabs/how-to-scrape-google-images), [Scrape Google Search Results](https://github.com/oxylabs/scrape-google-python), [Scrape Google Trends](https://github.com/oxylabs/how-to-scrape-google-trends)
+
+## Practical use cases
+
+| Use case | Function to use |
+| --- | --- |
+| Tracking a price on a public product page | `IMPORTXML` with the price element's XPath |
+| Pulling a table into a sheet | `IMPORTHTML` with the table index |
+| Following a blog or news feed | `IMPORTFEED` with the RSS URL |
+| Loading a published CSV or TSV | `IMPORTDATA` with the file URL |
+| Light competitor monitoring | `IMPORTXML` on a handful of pages, refreshed on a schedule |
+| Reporting for non-developers | Any of the above, so a marketing or analyst team keeps the data in the sheet they already use |
+
+## Why choose Oxylabs?
+
+- **Where the built-in functions stop:** JavaScript rendering, CAPTCHA handling and country targeting, so blocked pages return content.
+- **Built-in proxy management:** a 177M+ rotating proxy pool across 195 countries, so you don't manage IPs yourself.
+- **Structured output on demand:** results as clean JSON, HTML or Markdown, instead of parsing raw pages yourself.
+- **Reliable success rates:** built to keep working as the target site's markup and anti-bot defenses change.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Why does IMPORTXML return #N/A or "imported content is empty"?
+
+Usually because the page builds its content with JavaScript, or it blocks the request. `IMPORTXML`
+fetches raw HTML from Google's servers with no browser and no proxy, so anything rendered in the
+browser is simply not there. A wrong XPath gives the same error, so check the selector first.
+
+### Can I scrape Google search results in Google Sheets?
+
+Not with `IMPORTXML` — Google blocks those requests. Use an API that returns search results
+instead; the [Oxylabs Web API for Google Sheets](https://github.com/oxylabs/google-sheets-oxylabs-web-api)
+adds formulas such as `OXY_SEARCH` and a rank checker to a spreadsheet.
+
+### How often does the imported data refresh?
+
+`IMPORTXML`, `IMPORTHTML` and `IMPORTDATA` refresh roughly every hour, `IMPORTFEED` roughly every
+two. You cannot set the interval; editing the formula's arguments forces a refresh.
+
+### What does "Result too large" mean?
+
+The import returned more cells than the sheet can place. Narrow the XPath, import a single column
+or table, or split the import across several cells.
+
+### Is there a limit on how many IMPORT functions one sheet can have?
+
+In practice yes — each one is a request, and a sheet full of them becomes slow and starts failing
+with volatile-function errors. For anything beyond a few dozen cells, use an API and write plain
+values.
+
+### Is scraping with Google Sheets legal?
+
+Scraping publicly available data is generally allowed, but it depends on your jurisdiction, the data
+you collect and how you use it. Respect each site's terms, avoid personal data and get legal advice
+for your specific project.
+
+## Learn more
+
+- [Oxylabs Web API for Google Sheets](https://github.com/oxylabs/google-sheets-oxylabs-web-api) — search results, Google ranks and page text as spreadsheet formulas.
+- [Oxylabs Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&groupid=877)
+- [Web API pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&groupid=877)
+- [All Oxylabs integrations](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&groupid=877)
+
+Related repositories: [Scrape Google Search Results](https://github.com/oxylabs/scrape-google-python), [Web Scraping Excel Web Query](https://github.com/oxylabs/web-scraping-excel-web-query), [Pandas read_html tables](https://github.com/oxylabs/pandas-read-html-tables), [Python Web Scraping Tutorial](https://github.com/oxylabs/Python-Web-Scraping-Tutorial)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-google-sheets&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
