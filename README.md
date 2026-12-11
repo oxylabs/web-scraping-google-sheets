@@ -223,7 +223,7 @@ Note that data will not be refreshed if you refresh your sheet.
 
 Data will also not be refreshed if you copy-paste a cell with these functions.
 
-# Common Errors
+## Common Errors
 
 The following are some of the common errors you may face while creating your web scraping Google Sheet:
 
